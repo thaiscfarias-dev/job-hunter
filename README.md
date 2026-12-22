@@ -7,7 +7,7 @@ O Job Hunter identifica novas oportunidades em diferentes fontes de recrutamento
 O projeto será desenvolvido com foco em **AWS desde o início**, arquitetura serverless e aprendizado prático dos serviços AWS.
 
 > **Status:** planejamento e decisões arquiteturais iniciais  
-> **Versão:** 0.2.0  
+> **Versão:** 0.3.0  
 > **Objetivo principal:** reduzir o intervalo entre a publicação de uma vaga e o recebimento da notificação.
 
 ---
@@ -16,7 +16,7 @@ O projeto será desenvolvido com foco em **AWS desde o início**, arquitetura se
 
 - Monitorar múltiplas fontes de vagas por APIs, feeds e páginas cujo acesso automatizado seja permitido.
 - Detectar novas oportunidades com a menor latência possível.
-- Permitir configurar e alterar os critérios de busca pelo painel, sem definir previamente áreas ou cargos de interesse.
+- Permitir configurar e alterar os critérios de busca pelo painel, partindo dos filtros iniciais de áreas, cargos, senioridade e localização definidos neste README.
 - Registrar a fonte, URL original, data de publicação (quando disponível) e primeira data/hora de detecção.
 - Evitar registros e notificações duplicados entre plataformas.
 - Enviar notificações push para Android e Windows sempre que uma vaga nova corresponder aos filtros.
@@ -130,7 +130,8 @@ Não adicionar serviços por conveniência ou moda. Cada componente adicional de
 - **React:** construção da interface.
 - **TypeScript:** tipagem estática.
 - **Vite:** desenvolvimento e build.
-- **CSS:** estilização da aplicação. A escolha de uma biblioteca adicional de estilos ainda não foi definida.
+- **CSS:** estilização da aplicação. A biblioteca adicional de estilos ainda não foi definida.
+- **Identidade visual:** interface em tons de rosa, com contraste e legibilidade; paleta inicial em rosa claro, rosa pastel, pink e vinho. A implementação deve manter os estilos centralizados para facilitar ajustes.
 - **PWA:** instalação da aplicação em dispositivos compatíveis.
 - **Service Worker + Web Push API:** recebimento de notificações em segundo plano.
 
@@ -223,7 +224,31 @@ O recebimento depende do navegador, das permissões do sistema operacional e da 
 - Histórico de vagas encontradas e candidaturas.
 - Registro de falhas e última execução de cada conector.
 
-As áreas, cargos e demais critérios de interesse serão definidos posteriormente pela usuária no painel. Nenhuma área de interesse está pré-configurada neste documento.
+### Critérios iniciais de busca confirmados
+
+**Áreas e famílias de cargos:**
+
+- **Cloud e infraestrutura:** Cloud Analyst/Engineer Jr, AWS Cloud Jr, Cloud Support, Analista de Infraestrutura Jr, Analista de Sistemas Jr e funções equivalentes de infraestrutura em nuvem.
+- **Cybersecurity:** SOC Analyst N1, Analista de Segurança da Informação Jr, Cybersecurity Analyst Jr, IAM Analyst Jr, Vulnerability Management Jr, Cloud Security Analyst Jr e GRC Analyst Jr.
+- **DevOps:** vagas júnior compatíveis com o perfil, sem exigir experiência incompatível com a senioridade anunciada.
+
+A lista de títulos é inicial e deverá aceitar sinônimos em português e inglês. SOC deve permanecer explicitamente incluído nas buscas; não é uma trilha descartada.
+
+**Senioridade e tipo de oportunidade:**
+
+- Não buscar estágio nem trainee.
+- Priorizar vagas júnior e oportunidades profissionais compatíveis com o perfil.
+- Não excluir automaticamente uma vaga apenas porque o título não contém "Júnior"; avaliar descrição, responsabilidades e requisitos.
+
+**Localização e modalidade:**
+
+- Vagas presenciais: somente na cidade de São Paulo, SP.
+- Vagas híbridas: somente na cidade de São Paulo, SP.
+- Vagas remotas: aceitar qualquer localidade somente quando a oportunidade for explicitamente 100% remota.
+- Vagas anunciadas como remotas, mas restritas a outro estado/país ou com encontros presenciais obrigatórios, não devem ser tratadas como elegíveis sem atender à regra acima.
+- Quando a modalidade ou a localização não estiver clara, marcar como "a confirmar" em vez de presumir elegibilidade.
+
+**Filtros configuráveis:** esses critérios deverão ser editáveis no painel futuramente. A configuração inicial não impede a usuária de adicionar ou desativar cargos e palavras-chave.
 
 ## 9. Requisitos não funcionais
 
@@ -426,19 +451,22 @@ A estrutura é uma proposta inicial e poderá evoluir conforme os componentes fo
 - Configuração manual de toda a infraestrutura pela AWS Console para fins de aprendizado.
 - Notificações Web Push para Android e Windows.
 - Toda vaga que corresponder aos filtros deve notificar, sem níveis de prioridade.
-- Critérios de busca ainda serão definidos; não pré-configurar áreas de interesse.
+- Critérios iniciais de busca definidos: Cloud/Infraestrutura e Cybersecurity, incluindo SOC N1, IAM, GRC e gestão de vulnerabilidades; DevOps júnior compatível.
+- Não buscar estágio nem trainee.
+- Presencial e híbrido somente na cidade de São Paulo, SP; remoto somente quando for explicitamente 100% remoto, sem restrição geográfica incompatível.
+- Identidade visual da aplicação em tons de rosa.
 - Não depender de scraping não autorizado do LinkedIn.
 - Aceitar pequenos custos recorrentes quando tecnicamente justificados.
 
 ### Pendências, não decisões
 
 - Região AWS definitiva.
-- Critérios de busca, áreas, cargos e localizações.
+- Refinar palavras-chave, sinônimos e pesos de compatibilidade dos critérios iniciais de busca.
 - Primeiras fontes a integrar.
 - Modelo definitivo das tabelas DynamoDB.
 - Estratégia de autenticação do painel e da API.
 - Domínio da aplicação.
-- Biblioteca de estilos do frontend.
+- Biblioteca de estilos do frontend e paleta final de tons de rosa.
 - Necessidade real de SQS.
 - Estratégia de CI/CD, caso venha a ser necessária.
 
