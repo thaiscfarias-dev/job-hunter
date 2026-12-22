@@ -131,7 +131,7 @@ Não adicionar serviços por conveniência ou moda. Cada componente adicional de
 - **TypeScript:** tipagem estática.
 - **Vite:** desenvolvimento e build.
 - **CSS:** estilização da aplicação. A biblioteca adicional de estilos ainda não foi definida.
-- **Identidade visual:** interface em tons de rosa, com contraste e legibilidade; paleta inicial em rosa claro, rosa pastel, pink e vinho. A implementação deve manter os estilos centralizados para facilitar ajustes.
+- **Identidade visual:** interface clara, limpa e profissional; usar branco e cinza muito claro como base, com rosa pastel suave apenas em pequenos detalhes. Evitar pink intenso e vinho. Textos em grafite e cores convencionais para estados (verde, amarelo e vermelho). A implementação deve manter os estilos centralizados para facilitar ajustes.
 - **PWA:** instalação da aplicação em dispositivos compatíveis.
 - **Service Worker + Web Push API:** recebimento de notificações em segundo plano.
 
